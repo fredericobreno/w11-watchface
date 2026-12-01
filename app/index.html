@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watchface Studio</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar"></aside>
+      <main class="stage" id="stage">
+        <div class="stage-inner" id="stage-inner">
+          <canvas id="screen" width="410" height="480"></canvas>
+          <canvas id="overlay"></canvas>
+        </div>
+        <div class="stage-hint">
+          Arraste para mover · Shift+clique soma à seleção · arraste no vazio para selecionar · setas movem 1px (Shift = grid) ·
+          ⌘G agrupa · ⇧⌘G desagrupa · ⌘D duplica · Delete remove
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

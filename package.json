@@ -1,0 +1,28 @@
+{
+  "name": "watchface-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Custom watchface editor and uploader for the W11 Pro smartwatch (Mactive app)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "adb:connect": "node tools/adb-connect.js",
+    "logcat:parse": "node tools/parse-logcat.js",
+    "logcat:capture": "node tools/capture-logcat.js",
+    "ble:inspect": "node sender/inspect.js",
+    "ble:push": "node sender/push-dial.js",
+    "dial:inspect": "node dial/inspect-dial.js",
+    "app:dev": "vite app",
+    "app:build": "vite build app",
+    "dial:make-probe": "node dial/make-probe-dial.js"
+  },
+  "dependencies": {
+    "@abandonware/noble": "^1.9.2-26"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+
+# Local reverse-engineering data (APKs, captures, downloaded dials) and generated files
+re/
+out/
+app/dist/
+
+# Local editor / agent config
+.claude/

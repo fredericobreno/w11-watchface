@@ -31,10 +31,10 @@ const openLink = async (log) => {
     device = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'Watch' }], optionalServices: [SERVICE] });
     device.addEventListener('gattserverdisconnected', () => {
       link = null;
-      log('Relógio desconectado');
+      log('Watch disconnected');
     });
   }
-  log(`Conectando a ${device.name || device.id}...`);
+  log(`Connecting to ${device.name || device.id}...`);
   const server = await device.gatt.connect();
   const service = await server.getPrimaryService(SERVICE);
   const write = await service.getCharacteristic(WRITE);
@@ -48,7 +48,7 @@ const openLink = async (log) => {
   });
   await notify.startNotifications();
   link = { write, frames };
-  log('Conectado');
+  log('Connected');
   return link;
 };
 
@@ -62,7 +62,7 @@ const waitForFrame = (frames, predicate, timeoutMs, label) =>
     };
     const timer = setTimeout(() => {
       frames.removeEventListener('frame', handler);
-      reject(new Error(`Tempo esgotado esperando ${label}`));
+      reject(new Error(`Timed out waiting for ${label}`));
     }, timeoutMs);
     frames.addEventListener('frame', handler);
   });
@@ -71,14 +71,14 @@ const waitForFrame = (frames, predicate, timeoutMs, label) =>
 const pushDial = async (bytes, { log, onProgress }) => {
   const { write, frames } = await openLink(log);
   const packetCount = Math.ceil(bytes.length / DEFAULT_CHUNK);
-  log(`Enviando ${bytes.length} bytes em ${packetCount} pacotes`);
+  log(`Sending ${bytes.length} bytes in ${packetCount} packets`);
 
   const eraseHandler = (e) => {
     const f = e.detail;
-    if (f.cmd === CMD.ERASE_PROGRESS) onProgress(0, `Apagando memória (${f.payload[0] | (f.payload[1] << 8)})`);
+    if (f.cmd === CMD.ERASE_PROGRESS) onProgress(0, `Erasing memory (${f.payload[0] | (f.payload[1] << 8)})`);
   };
   frames.addEventListener('frame', eraseHandler);
-  const ready = waitForFrame(frames, (f) => f.cmd === CMD.DIAL_START && f.flag === FLAG.RESPONSE, ERASE_TIMEOUT_MS, 'confirmação de início');
+  const ready = waitForFrame(frames, (f) => f.cmd === CMD.DIAL_START && f.flag === FLAG.RESPONSE, ERASE_TIMEOUT_MS, 'start confirmation');
   await write.writeValueWithoutResponse(buildDialStart(bytes.length, packetCount));
   try {
     await ready;
@@ -90,17 +90,17 @@ const pushDial = async (bytes, { log, onProgress }) => {
     frames,
     (f) => f.cmd === CMD.DIAL_RESULT && f.flag === FLAG.RESPONSE && f.payload.every((b) => b === 0),
     RESULT_TIMEOUT_MS + packetCount * (PACKET_DELAY_MS + 30),
-    'resultado final (0xCA 000000)',
+    'final result (0xCA 000000)',
   );
   for (let i = 0; i < packetCount; i++) {
     await write.writeValueWithoutResponse(buildDialData(i, bytes.subarray(i * DEFAULT_CHUNK, (i + 1) * DEFAULT_CHUNK)));
     await sleep(PACKET_DELAY_MS);
-    onProgress((i + 1) / packetCount, `Pacote ${i + 1}/${packetCount}`);
+    onProgress((i + 1) / packetCount, `Packet ${i + 1}/${packetCount}`);
   }
   const result = await done;
-  log(`Resultado ${toHex(result.payload)} (OK)`);
+  log(`Result ${toHex(result.payload)} (OK)`);
   await write.writeValueWithoutResponse(buildDialEnd());
-  onProgress(1, 'Enviado');
+  onProgress(1, 'Sent');
 };
 
 export { isSupported, pushDial };

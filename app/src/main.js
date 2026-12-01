@@ -20,8 +20,8 @@ setImageLoadHandler(() => editor.draw());
 
 const compile = () => {
   const result = compileDesign(store.get().design);
-  result.warnings.forEach((w) => actions.log(`Aviso: ${w}`));
-  actions.log(`Arquivo: ${result.bytes.length} bytes, ${result.elementCount} elementos, ${result.imageCount} imagens`);
+  result.warnings.forEach((w) => actions.log(`Warning: ${w}`));
+  actions.log(`File: ${result.bytes.length} bytes, ${result.elementCount} elements, ${result.imageCount} images`);
   return result.bytes;
 };
 
@@ -35,23 +35,23 @@ const onDownload = () => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   } catch (err) {
-    actions.log(`Erro: ${err.message}`);
+    actions.log(`Error: ${err.message}`);
     console.error(err);
   }
 };
 
 const onSend = async () => {
-  actions.setSend({ busy: true, progress: 0, label: 'Preparando' });
+  actions.setSend({ busy: true, progress: 0, label: 'Preparing' });
   try {
     const bytes = compile();
     await pushDial(bytes, {
       log: actions.log,
       onProgress: (progress, label) => actions.setSend({ progress, label }),
     });
-    actions.setSend({ label: 'Enviado. Confira o relógio.' });
+    actions.setSend({ label: 'Sent. Check the watch.' });
   } catch (err) {
-    actions.log(`Erro: ${err.message}`);
-    actions.setSend({ label: `Falhou: ${err.message}` });
+    actions.log(`Error: ${err.message}`);
+    actions.setSend({ label: `Failed: ${err.message}` });
     console.error(err);
   } finally {
     actions.setSend({ busy: false });

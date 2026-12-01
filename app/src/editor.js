@@ -88,7 +88,7 @@ const createEditor = ({ store, actions, stage, inner, screen, overlay }) => {
       const b = unionBounds(sel);
       octx.fillStyle = '#0a84ff';
       octx.font = `${11 * dpr}px -apple-system, sans-serif`;
-      octx.fillText(`${sel.length} itens · ${Math.round(b.w)}×${Math.round(b.h)}`, b.x * k, b.y * k - 6 * dpr);
+      octx.fillText(`${sel.length} items · ${Math.round(b.w)}×${Math.round(b.h)}`, b.x * k, b.y * k - 6 * dpr);
     } else if (sel.length === 1) {
       const b = boundsOf(sel[0]);
       octx.fillStyle = '#0a84ff';

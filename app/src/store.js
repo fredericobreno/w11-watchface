@@ -8,24 +8,24 @@ const newId = () => `el${Date.now().toString(36)}${(nextId++).toString(36)}`;
 
 const ELEMENT_DEFAULTS = {
   text: {
-    name: 'Texto',
-    template: 'Texto',
+    name: 'Text',
+    template: 'Text',
     fontFamily: '"Helvetica Neue", Arial, sans-serif',
     fontSize: 40,
     fontWeight: '600',
     color: '#ffffff',
     letterSpacing: 0,
   },
-  rect: { name: 'Retângulo', w: 140, h: 70, radius: 16, color: '#1c1c1e', filled: true, strokeWidth: 0, strokeColor: '#ffffff' },
-  circle: { name: 'Círculo', w: 90, color: '#0a84ff', filled: true, strokeWidth: 0, strokeColor: '#ffffff' },
+  rect: { name: 'Rectangle', w: 140, h: 70, radius: 16, color: '#1c1c1e', filled: true, strokeWidth: 0, strokeColor: '#ffffff' },
+  circle: { name: 'Circle', w: 90, color: '#0a84ff', filled: true, strokeWidth: 0, strokeColor: '#ffffff' },
   hands: {
-    name: 'Ponteiros',
+    name: 'Hands',
     hour: { length: 100, width: 12, color: '#ffffff' },
     minute: { length: 150, width: 8, color: '#ffffff' },
     second: { length: 180, width: 3, color: '#ff453a', show: true },
     cap: { size: 18, color: '#ff453a' },
   },
-  image: { name: 'Imagem', w: 120, h: 120 },
+  image: { name: 'Image', w: 120, h: 120 },
 };
 
 const defaultDesign = () => ({
@@ -35,7 +35,7 @@ const defaultDesign = () => ({
       id: newId(),
       type: 'text',
       ...ELEMENT_DEFAULTS.text,
-      name: 'Hora',
+      name: 'Time',
       template: '{hour}:{minute}',
       fontSize: 110,
       fontWeight: '700',
@@ -46,7 +46,7 @@ const defaultDesign = () => ({
       id: newId(),
       type: 'text',
       ...ELEMENT_DEFAULTS.text,
-      name: 'Data',
+      name: 'Date',
       template: '{weekday} {day}',
       fontSize: 34,
       color: '#ff9f0a',

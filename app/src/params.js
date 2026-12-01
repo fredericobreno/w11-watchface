@@ -11,15 +11,15 @@
 
 const pad = (n, len = 2) => String(n).padStart(len, '0');
 
-const WEEKDAYS = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
-const MONTHS = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
 // Fake sensor values for the editor preview.
 const SAMPLE = { steps: 10349, calories: 320, distance: '3.66', heartRate: 72, battery: 82, temperature: 26, spo2: 97 };
 
 const PARAMS = {
   hour: {
-    label: 'Hora',
+    label: 'Hour',
     mode: 'split',
     codes: [0x0a, 0x0b],
     count: 0x0b,
@@ -27,18 +27,18 @@ const PARAMS = {
     verified: true,
   },
   minute: {
-    label: 'Minuto',
+    label: 'Minute',
     mode: 'split',
     codes: [0x0c, 0x0d],
     count: 0x0b,
     value: (d) => pad(d.getMinutes()),
     verified: true,
   },
-  second: { label: 'Segundo', mode: 'fixed', data: 4, count: 10, p10: 0x0600, chars: 2, maxText: '88', value: (d) => pad(d.getSeconds()) },
-  day: { label: 'Dia', mode: 'split', codes: [0x10, 0x11], count: 0x11, value: (d) => pad(d.getDate()) },
-  year: { label: 'Ano', mode: 'fixed', data: 14, count: 10, chars: 4, maxText: '8888', value: (d) => String(d.getFullYear()) },
+  second: { label: 'Second', mode: 'fixed', data: 4, count: 10, p10: 0x0600, chars: 2, maxText: '88', value: (d) => pad(d.getSeconds()) },
+  day: { label: 'Day', mode: 'split', codes: [0x10, 0x11], count: 0x11, value: (d) => pad(d.getDate()) },
+  year: { label: 'Year', mode: 'fixed', data: 14, count: 10, chars: 4, maxText: '8888', value: (d) => String(d.getFullYear()) },
   date: {
-    label: 'Data MM/DD',
+    label: 'Date MM/DD',
     mode: 'fixed',
     data: 7,
     count: 11,
@@ -46,21 +46,21 @@ const PARAMS = {
     maxText: '88/88',
     value: (d) => `${pad(d.getMonth() + 1)}/${pad(d.getDate())}`,
   },
-  month_num: { label: 'Mês (número)', mode: 'fixed', data: 8, count: 10, chars: 2, maxText: '88', value: (d) => pad(d.getMonth() + 1) },
-  weekday: { label: 'Dia da semana', mode: 'sequence', data: 1, labels: WEEKDAYS, order: 'language', value: (d) => d.getDay() },
-  month: { label: 'Mês', mode: 'sequence', data: 2, labels: MONTHS, order: 'language', value: (d) => d.getMonth() },
+  month_num: { label: 'Month (number)', mode: 'fixed', data: 8, count: 10, chars: 2, maxText: '88', value: (d) => pad(d.getMonth() + 1) },
+  weekday: { label: 'Weekday', mode: 'sequence', data: 1, labels: WEEKDAYS, order: 'language', value: (d) => d.getDay() },
+  month: { label: 'Month', mode: 'sequence', data: 2, labels: MONTHS, order: 'language', value: (d) => d.getMonth() },
   ampm: { label: 'AM/PM', mode: 'sequence', data: 0, labels: ['AM', 'PM'], order: 'language', value: (d) => (d.getHours() < 12 ? 0 : 1) },
-  steps: { label: 'Passos', mode: 'number', data: 0, count: 10, maxText: '88888', value: () => String(SAMPLE.steps) },
-  calories: { label: 'Calorias', mode: 'number', data: 1, count: 12, maxText: '8888', value: () => String(SAMPLE.calories) },
-  distance: { label: 'Distância', mode: 'number', data: 2, count: 12, maxText: '88.88', value: () => SAMPLE.distance },
+  steps: { label: 'Steps', mode: 'number', data: 0, count: 10, maxText: '88888', value: () => String(SAMPLE.steps) },
+  calories: { label: 'Calories', mode: 'number', data: 1, count: 12, maxText: '8888', value: () => String(SAMPLE.calories) },
+  distance: { label: 'Distance', mode: 'number', data: 2, count: 12, maxText: '88.88', value: () => SAMPLE.distance },
   // Verified on the watch: shows the last measurement (0 until the first one).
-  heart_rate: { label: 'Batimentos', mode: 'number', data: 3, count: 12, maxText: '888', value: () => String(SAMPLE.heartRate), verified: true },
+  heart_rate: { label: 'Heart rate', mode: 'number', data: 3, count: 12, maxText: '888', value: () => String(SAMPLE.heartRate), verified: true },
   // Found with the kind-2 probe (dial/make-probe-dial.js), verified on the watch.
   spo2: { label: 'SpO2', mode: 'number', data: 5, count: 12, maxText: '888', value: () => String(SAMPLE.spo2), verified: true },
-  battery_level: { label: 'Bateria', mode: 'number', data: 9, count: 12, p10: 2, maxText: '888', value: () => String(SAMPLE.battery) },
+  battery_level: { label: 'Battery', mode: 'number', data: 9, count: 12, p10: 2, maxText: '888', value: () => String(SAMPLE.battery) },
   // Store dial 1291537 draws "26°"; its set has '-' (slot 10) and '°' (slot 15). '°' is left to static text, like '%'.
-  temperature: { label: 'Temperatura', mode: 'number', data: 10, count: 17, p10: 1, maxText: '-88', value: () => String(SAMPLE.temperature) },
-  distance_unit: { label: 'Unidade (km/mi)', mode: 'sequence', data: 11, labels: ['KM', 'MI'], order: 'label', value: () => 0 },
+  temperature: { label: 'Temperature', mode: 'number', data: 10, count: 17, p10: 1, maxText: '-88', value: () => String(SAMPLE.temperature) },
+  distance_unit: { label: 'Unit (km/mi)', mode: 'sequence', data: 11, labels: ['KM', 'MI'], order: 'label', value: () => 0 },
 };
 
 // Digit sets hold 17 entries: 0-9 then glyph slots. ':' (slot 12) is a guess; '-', '.', '/', '%', '°' were seen.

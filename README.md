@@ -27,7 +27,7 @@ see [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
 1. Close the Mactive app on your phone: the watch only accepts one Bluetooth connection.
 2. Open the editor in Chrome or Edge (Web Bluetooth), design your face.
-3. Click **Enviar ao relógio** and pick `Watch 11Pro`. On macOS, allow Bluetooth for the browser if asked.
+3. Click **Send to watch** and pick `Watch 11Pro`. On macOS, allow Bluetooth for the browser if asked.
 
 Uploading replaces the custom watchface slot; you can always reinstall any face from the Mactive app.
 

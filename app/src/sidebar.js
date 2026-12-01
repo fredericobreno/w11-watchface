@@ -17,12 +17,12 @@ const FONTS = [
 ];
 const WEIGHTS = ['300', '400', '500', '600', '700', '800', '900'];
 const ALIGN = [
-  ['left', '⇤', 'Alinhar à esquerda'],
-  ['hcenter', '↔', 'Centralizar na horizontal'],
-  ['right', '⇥', 'Alinhar à direita'],
-  ['top', '⤒', 'Alinhar ao topo'],
-  ['vcenter', '↕', 'Centralizar na vertical'],
-  ['bottom', '⤓', 'Alinhar à base'],
+  ['left', '⇤', 'Align left'],
+  ['hcenter', '↔', 'Center horizontally'],
+  ['right', '⇥', 'Align right'],
+  ['top', '⤒', 'Align top'],
+  ['vcenter', '↕', 'Center vertically'],
+  ['bottom', '⤓', 'Align bottom'],
 ];
 const TYPE_ICONS = { text: 'T', rect: '▭', circle: '◯', hands: '⏲', image: '▣' };
 
@@ -93,12 +93,12 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
           {
             class: 'primary',
             disabled: busy || !bluetoothSupported,
-            title: bluetoothSupported ? 'Conecta ao relógio por Web Bluetooth e envia' : 'Web Bluetooth indisponível (use Chrome)',
+            title: bluetoothSupported ? 'Connects to the watch over Web Bluetooth and uploads' : 'Web Bluetooth unavailable (use Chrome or Edge)',
             onclick: onSend,
           },
-          busy ? 'Enviando…' : 'Enviar ao relógio',
+          busy ? 'Sending…' : 'Send to watch',
         ),
-        h('button', { disabled: busy, onclick: onDownload, title: 'Baixa o arquivo .bin para usar com npm run ble:push' }, 'Baixar .bin'),
+        h('button', { disabled: busy, onclick: onDownload, title: 'Downloads the .bin file to use with npm run ble:push' }, 'Download .bin'),
       ),
       busy || progress > 0
         ? h('div', { class: 'progress' }, h('div', { class: 'bar', style: `width:${Math.round(progress * 100)}%` }), h('small', {}, label))
@@ -109,39 +109,39 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
 
   const addPanel = () =>
     section(
-      'Adicionar',
+      'Add',
       h(
         'div',
         { class: 'grid-buttons' },
-        h('button', { onclick: () => actions.add('text', { name: 'Hora', template: '{hour}:{minute}', fontSize: 96, fontWeight: '700' }) }, '🕐 Hora'),
-        h('button', { onclick: () => actions.add('text', { name: 'Data', template: '{weekday} {day}', fontSize: 32 }) }, '📅 Data'),
-        h('button', { onclick: () => actions.add('text', { name: 'Bateria', template: '{battery_level}%', fontSize: 28 }) }, '🔋 Bateria'),
-        h('button', { onclick: () => actions.add('text', { name: 'Passos', template: '{steps}', fontSize: 28 }) }, '👟 Passos'),
-        h('button', { onclick: () => actions.add('text', { name: 'Batimentos', template: '{heart_rate} bpm', fontSize: 28, color: '#ff453a' }) }, '❤️ BPM'),
+        h('button', { onclick: () => actions.add('text', { name: 'Time', template: '{hour}:{minute}', fontSize: 96, fontWeight: '700' }) }, '🕐 Time'),
+        h('button', { onclick: () => actions.add('text', { name: 'Date', template: '{weekday} {day}', fontSize: 32 }) }, '📅 Date'),
+        h('button', { onclick: () => actions.add('text', { name: 'Battery', template: '{battery_level}%', fontSize: 28 }) }, '🔋 Battery'),
+        h('button', { onclick: () => actions.add('text', { name: 'Steps', template: '{steps}', fontSize: 28 }) }, '👟 Steps'),
+        h('button', { onclick: () => actions.add('text', { name: 'Heart rate', template: '{heart_rate} bpm', fontSize: 28, color: '#ff453a' }) }, '❤️ BPM'),
         h('button', { onclick: () => actions.add('text', { name: 'SpO2', template: 'SpO2 {spo2}%', fontSize: 28, color: '#64d2ff' }) }, '🫁 SpO2'),
-        h('button', { onclick: () => actions.add('text', { name: 'Calorias', template: '{calories} kcal', fontSize: 28, color: '#ff9f0a' }) }, '🔥 Calorias'),
-        h('button', { onclick: () => actions.add('text', { name: 'Distância', template: '{distance} {distance_unit}', fontSize: 28 }) }, '📍 Distância'),
-        h('button', { onclick: () => actions.add('text', { name: 'Temperatura', template: '{temperature}°', fontSize: 32 }) }, '🌡️ Clima'),
+        h('button', { onclick: () => actions.add('text', { name: 'Calories', template: '{calories} kcal', fontSize: 28, color: '#ff9f0a' }) }, '🔥 Calories'),
+        h('button', { onclick: () => actions.add('text', { name: 'Distance', template: '{distance} {distance_unit}', fontSize: 28 }) }, '📍 Distance'),
+        h('button', { onclick: () => actions.add('text', { name: 'Temperature', template: '{temperature}°', fontSize: 32 }) }, '🌡️ Weather'),
         h('button', { onclick: () => actions.add('text', { name: 'AM/PM', template: '{ampm}', fontSize: 24 }) }, '☀️ AM/PM'),
-        h('button', { onclick: () => actions.add('text', { name: 'Segundos', template: '{second}', fontSize: 32 }) }, '⏱ Segundos'),
-        h('button', { onclick: () => actions.add('text', { name: 'Data numérica', template: '{day}/{month_num}', fontSize: 28 }) }, '🗓 Dia/Mês'),
-        h('button', { onclick: () => actions.add('text') }, 'T Texto'),
-        h('button', { onclick: () => actions.add('rect') }, '▭ Retângulo'),
-        h('button', { onclick: () => actions.add('circle') }, '◯ Círculo'),
+        h('button', { onclick: () => actions.add('text', { name: 'Seconds', template: '{second}', fontSize: 32 }) }, '⏱ Seconds'),
+        h('button', { onclick: () => actions.add('text', { name: 'Numeric date', template: '{month_num}/{day}', fontSize: 28 }) }, '🗓 Month/Day'),
+        h('button', { onclick: () => actions.add('text') }, 'T Text'),
+        h('button', { onclick: () => actions.add('rect') }, '▭ Rectangle'),
+        h('button', { onclick: () => actions.add('circle') }, '◯ Circle'),
         h(
           'button',
           {
             onclick: () => {
-              if (store.get().design.elements.some((e) => e.type === 'hands')) return alert('Já existe um conjunto de ponteiros.');
+              if (store.get().design.elements.some((e) => e.type === 'hands')) return alert('There is already a set of hands.');
               actions.add('hands', { x: 0, y: 0 });
             },
           },
-          '⏲ Ponteiros',
+          '⏲ Hands',
         ),
         h(
           'label',
           { class: 'button' },
-          '▣ Imagem',
+          '▣ Image',
           h('input', {
             type: 'file',
             accept: 'image/*',
@@ -167,7 +167,7 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
 
   const templatesPanel = (state) =>
     section(
-      'Modelos',
+      'Templates',
       h(
         'div',
         { class: 'templates' },
@@ -177,7 +177,7 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
             {
               title: t.description,
               onclick: () => {
-                if (state.design.elements.length && !confirm(`Substituir o design atual pelo modelo "${t.name}"?`)) return;
+                if (state.design.elements.length && !confirm(`Replace the current design with the "${t.name}" template?`)) return;
                 actions.loadDesign(t.build());
               },
             },
@@ -197,7 +197,7 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
           'button',
           {
             class: `chip${p.verified ? '' : ' beta'}`,
-            title: `${p.label}${p.verified ? ' (testado no relógio)' : ' (código visto em mostradores da loja, ainda não testado)'}`,
+            title: `${p.label}${p.verified ? ' (tested on the watch)' : ' (code seen in store dials, not tested yet)'}`,
             onclick: () => {
               const token = `{${key}}`;
               const input = templateInput;
@@ -226,37 +226,37 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
       oninput: (e) => actions.patch(el.id, { template: e.target.value }, live),
     });
     return [
-      field('Texto (use {parâmetros})', templateInput),
+      field('Text (use {parameters})', templateInput),
       paramChips(el, templateInput),
       row(
-        field('Fonte', selectInput(el.fontFamily, FONTS, (v) => actions.patch(el.id, { fontFamily: v }))),
-        field('Peso', selectInput(el.fontWeight, WEIGHTS.map((w) => [w, w]), (v) => actions.patch(el.id, { fontWeight: v }))),
+        field('Font', selectInput(el.fontFamily, FONTS, (v) => actions.patch(el.id, { fontFamily: v }))),
+        field('Weight', selectInput(el.fontWeight, WEIGHTS.map((w) => [w, w]), (v) => actions.patch(el.id, { fontWeight: v }))),
       ),
       row(
-        field('Tamanho', numberInput(el.fontSize, (v) => actions.patch(el.id, { fontSize: Math.max(6, v) }, live), { min: 6, max: 300 })),
-        field('Espaçamento', numberInput(el.letterSpacing, (v) => actions.patch(el.id, { letterSpacing: v }, live), { min: -20, max: 60 })),
+        field('Size', numberInput(el.fontSize, (v) => actions.patch(el.id, { fontSize: Math.max(6, v) }, live), { min: 6, max: 300 })),
+        field('Spacing', numberInput(el.letterSpacing, (v) => actions.patch(el.id, { letterSpacing: v }, live), { min: -20, max: 60 })),
       ),
-      field('Cor', colorInput(el.color, (c, rebuild) => actions.patch(el.id, { color: c }, rebuild ? {} : live))),
+      field('Color', colorInput(el.color, (c, rebuild) => actions.patch(el.id, { color: c }, rebuild ? {} : live))),
     ];
   };
 
   const shapeProps = (el) => [
     el.type === 'rect'
       ? row(
-          field('Largura', numberInput(el.w, (v) => actions.patch(el.id, { w: Math.max(1, v) }, live), { min: 1 })),
-          field('Altura', numberInput(el.h, (v) => actions.patch(el.id, { h: Math.max(1, v) }, live), { min: 1 })),
-          field('Raio', numberInput(el.radius, (v) => actions.patch(el.id, { radius: Math.max(0, v) }, live), { min: 0 })),
+          field('Width', numberInput(el.w, (v) => actions.patch(el.id, { w: Math.max(1, v) }, live), { min: 1 })),
+          field('Height', numberInput(el.h, (v) => actions.patch(el.id, { h: Math.max(1, v) }, live), { min: 1 })),
+          field('Radius', numberInput(el.radius, (v) => actions.patch(el.id, { radius: Math.max(0, v) }, live), { min: 0 })),
         )
-      : field('Diâmetro', numberInput(el.w, (v) => actions.patch(el.id, { w: Math.max(1, v) }, live), { min: 1 })),
+      : field('Diameter', numberInput(el.w, (v) => actions.patch(el.id, { w: Math.max(1, v) }, live), { min: 1 })),
     h(
       'label',
       { class: 'check' },
       h('input', { type: 'checkbox', checked: el.filled !== false, onchange: (e) => actions.patch(el.id, { filled: e.target.checked }) }),
-      'Preenchido',
+      'Filled',
     ),
-    field('Cor', colorInput(el.color, (c, rebuild) => actions.patch(el.id, { color: c }, rebuild ? {} : live))),
-    field('Borda (px)', numberInput(el.strokeWidth, (v) => actions.patch(el.id, { strokeWidth: Math.max(0, v) }, live), { min: 0 })),
-    el.strokeWidth > 0 ? field('Cor da borda', colorInput(el.strokeColor, (c, rebuild) => actions.patch(el.id, { strokeColor: c }, rebuild ? {} : live))) : null,
+    field('Color', colorInput(el.color, (c, rebuild) => actions.patch(el.id, { color: c }, rebuild ? {} : live))),
+    field('Border (px)', numberInput(el.strokeWidth, (v) => actions.patch(el.id, { strokeWidth: Math.max(0, v) }, live), { min: 0 })),
+    el.strokeWidth > 0 ? field('Border color', colorInput(el.strokeColor, (c, rebuild) => actions.patch(el.id, { strokeColor: c }, rebuild ? {} : live))) : null,
   ];
 
   const handsProps = (el) => [
@@ -264,36 +264,36 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
       h(
         'fieldset',
         {},
-        h('legend', {}, { hour: 'Horas', minute: 'Minutos', second: 'Segundos' }[k]),
+        h('legend', {}, { hour: 'Hour', minute: 'Minute', second: 'Second' }[k]),
         k === 'second'
           ? h(
               'label',
               { class: 'check' },
               h('input', { type: 'checkbox', checked: el.second.show !== false, onchange: (e) => actions.patchDeep(el.id, 'second', { show: e.target.checked }) }),
-              'Mostrar',
+              'Show',
             )
           : null,
         row(
-          field('Compr.', numberInput(el[k].length, (v) => actions.patchDeep(el.id, k, { length: Math.max(4, Math.min(240, v)) }, live), { min: 4, max: 240 })),
-          field('Largura', numberInput(el[k].width, (v) => actions.patchDeep(el.id, k, { width: Math.max(1, Math.min(40, v)) }, live), { min: 1, max: 40 })),
+          field('Length', numberInput(el[k].length, (v) => actions.patchDeep(el.id, k, { length: Math.max(4, Math.min(240, v)) }, live), { min: 4, max: 240 })),
+          field('Width', numberInput(el[k].width, (v) => actions.patchDeep(el.id, k, { width: Math.max(1, Math.min(40, v)) }, live), { min: 1, max: 40 })),
         ),
-        field('Cor', colorInput(el[k].color, (c, rebuild) => actions.patchDeep(el.id, k, { color: c }, rebuild ? {} : live))),
+        field('Color', colorInput(el[k].color, (c, rebuild) => actions.patchDeep(el.id, k, { color: c }, rebuild ? {} : live))),
       ),
     ),
     h(
       'fieldset',
       {},
-      h('legend', {}, 'Centro'),
-      field('Tamanho', numberInput(el.cap.size, (v) => actions.patchDeep(el.id, 'cap', { size: Math.max(0, v) }, live), { min: 0, max: 60 })),
-      field('Cor', colorInput(el.cap.color, (c, rebuild) => actions.patchDeep(el.id, 'cap', { color: c }, rebuild ? {} : live))),
+      h('legend', {}, 'Center cap'),
+      field('Size', numberInput(el.cap.size, (v) => actions.patchDeep(el.id, 'cap', { size: Math.max(0, v) }, live), { min: 0, max: 60 })),
+      field('Color', colorInput(el.cap.color, (c, rebuild) => actions.patchDeep(el.id, 'cap', { color: c }, rebuild ? {} : live))),
     ),
-    h('p', { class: 'note' }, 'Os ponteiros giram em torno do centro da tela (205, 240).'),
+    h('p', { class: 'note' }, 'Hands rotate around the screen center (205, 240).'),
   ];
 
   const imageProps = (el) => [
     row(
-      field('Largura', numberInput(el.w, (v) => actions.patch(el.id, { w: Math.max(1, v), h: Math.max(1, Math.round((v * el.h) / el.w)) }, live), { min: 1 })),
-      field('Altura', numberInput(el.h, (v) => actions.patch(el.id, { h: Math.max(1, v), w: Math.max(1, Math.round((v * el.w) / el.h)) }, live), { min: 1 })),
+      field('Width', numberInput(el.w, (v) => actions.patch(el.id, { w: Math.max(1, v), h: Math.max(1, Math.round((v * el.h) / el.w)) }, live), { min: 1 })),
+      field('Height', numberInput(el.h, (v) => actions.patch(el.id, { h: Math.max(1, v), w: Math.max(1, Math.round((v * el.w) / el.h)) }, live), { min: 1 })),
     ),
   ];
 
@@ -301,13 +301,13 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
     const sel = selected(state);
     if (!sel.length) {
       return section(
-        'Fundo',
-        field('Cor de fundo', colorInput(state.design.background.color, (c, rebuild) => actions.setBackground({ color: c }, rebuild ? {} : live))),
-        h('p', { class: 'note' }, 'Clique num elemento para editar. Arraste no vazio para selecionar vários.'),
+        'Background',
+        field('Background color', colorInput(state.design.background.color, (c, rebuild) => actions.setBackground({ color: c }, rebuild ? {} : live))),
+        h('p', { class: 'note' }, 'Click an element to edit it. Drag on empty space to select several.'),
       );
     }
     if (sel.length > 1) {
-      return section(`${sel.length} elementos selecionados`, h('p', { class: 'note' }, 'Use Organizar para alinhar ou agrupar.'));
+      return section(`${sel.length} elements selected`, h('p', { class: 'note' }, 'Use Arrange to align or group them.'));
     }
     const el = sel[0];
     const body = {
@@ -318,9 +318,9 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
       image: imageProps,
     }[el.type](el);
     return section(
-      'Elemento',
+      'Element',
       field(
-        'Nome',
+        'Name',
         h('input', { type: 'text', value: el.name || '', oninput: (e) => actions.patch(el.id, { name: e.target.value }, live) }),
       ),
       el.type !== 'hands' ? positionFields(el) : null,
@@ -333,25 +333,25 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
     const n = sel.length;
     const grouped = sel.some((e) => e.groupId);
     return section(
-      'Organizar',
+      'Arrange',
       h(
         'div',
         { class: 'align' },
         ALIGN.map(([edge, icon, title]) =>
-          h('button', { title: `${title}${n === 1 || (grouped && new Set(sel.map((e) => e.groupId)).size === 1) ? ' (na tela)' : ''}`, disabled: !n, onclick: () => actions.align(edge) }, icon),
+          h('button', { title: `${title}${n === 1 || (grouped && new Set(sel.map((e) => e.groupId)).size === 1) ? ' (on screen)' : ''}`, disabled: !n, onclick: () => actions.align(edge) }, icon),
         ),
       ),
       row(
-        h('button', { disabled: n < 2, onclick: actions.group, title: '⌘G' }, 'Agrupar'),
-        h('button', { disabled: !grouped, onclick: actions.ungroup, title: '⇧⌘G' }, 'Desagrupar'),
+        h('button', { disabled: n < 2, onclick: actions.group, title: '⌘G' }, 'Group'),
+        h('button', { disabled: !grouped, onclick: actions.ungroup, title: '⇧⌘G' }, 'Ungroup'),
       ),
       row(
-        h('button', { disabled: !n, onclick: () => actions.reorder(true) }, 'Trazer p/ frente'),
-        h('button', { disabled: !n, onclick: () => actions.reorder(false) }, 'Enviar p/ trás'),
+        h('button', { disabled: !n, onclick: () => actions.reorder(true) }, 'Bring to front'),
+        h('button', { disabled: !n, onclick: () => actions.reorder(false) }, 'Send to back'),
       ),
       row(
-        h('button', { disabled: !n, onclick: actions.duplicate, title: '⌘D' }, 'Duplicar'),
-        h('button', { class: 'danger', disabled: !n, onclick: actions.remove, title: 'Delete' }, 'Remover'),
+        h('button', { disabled: !n, onclick: actions.duplicate, title: '⌘D' }, 'Duplicate'),
+        h('button', { class: 'danger', disabled: !n, onclick: actions.remove, title: 'Delete' }, 'Remove'),
       ),
     );
   };
@@ -360,11 +360,11 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
     section(
       'Grid',
       row(
-        field('Passo (px)', numberInput(state.grid.size, (v) => actions.setGrid({ size: Math.max(2, Math.min(100, v)) }), { min: 2, max: 100 })),
-        h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: state.grid.show, onchange: (e) => actions.setGrid({ show: e.target.checked }) }), 'Mostrar'),
-        h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: state.grid.snap, onchange: (e) => actions.setGrid({ snap: e.target.checked }) }), 'Imã'),
+        field('Step (px)', numberInput(state.grid.size, (v) => actions.setGrid({ size: Math.max(2, Math.min(100, v)) }), { min: 2, max: 100 })),
+        h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: state.grid.show, onchange: (e) => actions.setGrid({ show: e.target.checked }) }), 'Show'),
+        h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: state.grid.snap, onchange: (e) => actions.setGrid({ snap: e.target.checked }) }), 'Snap'),
       ),
-      h('p', { class: 'note' }, 'Alt ao arrastar desliga o imã. Shift+setas move um passo do grid.'),
+      h('p', { class: 'note' }, 'Hold Alt while dragging to disable snapping. Shift+arrows move one grid step.'),
     );
 
   const layersPanel = (state) => {
@@ -372,7 +372,7 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
     const groupColors = new Map();
     const palette = ['#bf5af2', '#64d2ff', '#32d74b', '#ff9f0a', '#ff375f'];
     return section(
-      'Camadas',
+      'Layers',
       h(
         'ul',
         { class: 'layers' },
@@ -389,9 +389,9 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
             h('span', { class: 'group-mark', style: el.groupId ? `background:${groupColors.get(el.groupId)}` : '' }),
             h('span', { class: 'icon' }, TYPE_ICONS[el.type]),
             h('span', { class: 'name' }, el.name || el.type, el.type === 'text' ? h('small', {}, el.template) : null),
-            off ? h('span', { class: 'warn', title: 'Parte fora da tela' }, '⚠') : null,
-            h('button', { class: 'mini', title: 'Subir', onclick: (e) => (e.stopPropagation(), actions.step(el.id, 1)) }, '↑'),
-            h('button', { class: 'mini', title: 'Descer', onclick: (e) => (e.stopPropagation(), actions.step(el.id, -1)) }, '↓'),
+            off ? h('span', { class: 'warn', title: 'Partly off screen' }, '⚠') : null,
+            h('button', { class: 'mini', title: 'Move up', onclick: (e) => (e.stopPropagation(), actions.step(el.id, 1)) }, '↑'),
+            h('button', { class: 'mini', title: 'Move down', onclick: (e) => (e.stopPropagation(), actions.step(el.id, -1)) }, '↓'),
           );
         }),
       ),
@@ -400,10 +400,10 @@ const createSidebar = ({ root, store, actions, onSend, onDownload, bluetoothSupp
         {
           class: 'link',
           onclick: () => {
-            if (confirm('Apagar o design atual e voltar ao exemplo?')) actions.reset();
+            if (confirm('Delete the current design and go back to the example?')) actions.reset();
           },
         },
-        'Recomeçar do exemplo',
+        'Reset to the example',
       ),
     );
   };

@@ -34,7 +34,7 @@ const compileDesign = (design, now = new Date()) => {
   const position = (x, y, label) => {
     const rx = Math.round(x);
     const ry = Math.round(y);
-    if (rx < 0 || ry < 0 || rx >= SCREEN.w || ry >= SCREEN.h) warnings.push(`${label} fora da tela (${rx}, ${ry})`);
+    if (rx < 0 || ry < 0 || rx >= SCREEN.w || ry >= SCREEN.h) warnings.push(`${label} is off screen (${rx}, ${ry})`);
     return { x: Math.max(0, rx), y: Math.max(0, ry) };
   };
 

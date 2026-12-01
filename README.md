@@ -5,6 +5,8 @@ over Bluetooth. No vendor app, no store.
 
 **Open the editor:** https://fredericobreno.github.io/w11-watchface/ (Chrome or Edge on desktop)
 
+![Watchface Studio editor](docs/images/editor.png)
+
 The watch's upload protocol and watchface file format were reverse-engineered for this project;
 see [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
